@@ -1,0 +1,365 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Тренажёр «Против экстремизма и терроризма»</title>
+  <style>
+    :root {
+      --bg: #fdfbff;
+      --surface: #ffffff;
+      --text: #272136;
+      --text-muted: #6c637e;
+      --border: #eadff7;
+      --accent: #7a28a6;
+      --accent-hover: #621c87;
+      --accent-soft: #f5ecfc;
+      --ok-bg: #e7f8ee;
+      --ok-border: #40b36b;
+      --bad-bg: #fdecec;
+      --bad-border: #e0534b;
+      --shadow: 0 10px 28px rgba(122, 40, 166, 0.08);
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      background:
+        radial-gradient(circle at top left, #f6ebff 0%, transparent 45%),
+        radial-gradient(circle at bottom right, #efe4fc 0%, transparent 45%),
+        var(--bg);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      font-size: 16px;
+      line-height: 1.5;
+      display: flex;
+      justify-content: center;
+      align-items: flex-start;
+      padding: 32px 16px;
+    }
+
+    main {
+      width: 100%;
+      max-width: 640px;
+    }
+
+    header {
+      margin-bottom: 20px;
+      text-align: center;
+    }
+
+    h1 {
+      margin: 0;
+      font-size: 1.55rem;
+      font-weight: 700;
+      color: var(--accent);
+      line-height: 1.3;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1.5px solid var(--border);
+      border-radius: 18px;
+      padding: 28px;
+      box-shadow: var(--shadow);
+    }
+
+    .progress {
+      font-size: 0.85rem;
+      font-weight: 700;
+      color: var(--accent);
+      background: var(--accent-soft);
+      display: inline-block;
+      padding: 4px 10px;
+      border-radius: 999px;
+      margin: 0 0 14px;
+    }
+
+    h2 {
+      margin: 0 0 20px;
+      font-size: 1.18rem;
+      font-weight: 600;
+      line-height: 1.45;
+      color: var(--text);
+    }
+
+    .options {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .option-btn {
+      width: 100%;
+      padding: 14px 16px;
+      font: inherit;
+      text-align: left;
+      color: var(--text);
+      background: var(--surface);
+      border: 1.5px solid var(--border);
+      border-radius: 12px;
+      cursor: pointer;
+      transition: background-color 0.15s, border-color 0.15s, transform 0.1s;
+    }
+
+    .option-btn:hover:not(:disabled) {
+      background: var(--accent-soft);
+      border-color: var(--accent);
+    }
+
+    .option-btn:active:not(:disabled) {
+      transform: scale(0.99);
+    }
+
+    .option-btn:disabled {
+      cursor: default;
+    }
+
+    .option-btn.ok {
+      background: var(--ok-bg);
+      border-color: var(--ok-border);
+      font-weight: 600;
+    }
+
+    .option-btn.bad {
+      background: var(--bad-bg);
+      border-color: var(--bad-border);
+    }
+
+    .feedback {
+      margin: 20px 0 0;
+      padding: 14px 16px;
+      background: var(--accent-soft);
+      border-left: 4px solid var(--accent);
+      border-radius: 8px;
+      font-size: 0.95rem;
+      color: var(--text);
+    }
+
+    .action-btn {
+      display: block;
+      width: 100%;
+      margin-top: 20px;
+      padding: 14px;
+      font: inherit;
+      font-weight: 600;
+      color: #ffffff;
+      background: var(--accent);
+      border: none;
+      border-radius: 12px;
+      cursor: pointer;
+      transition: background-color 0.15s;
+    }
+
+    .action-btn:hover {
+      background: var(--accent-hover);
+    }
+
+    .result-text {
+      margin: 0 0 8px;
+      color: var(--text-muted);
+    }
+
+    @media (max-width: 480px) {
+      body {
+        padding: 20px 12px;
+      }
+
+      .card {
+        padding: 20px;
+        border-radius: 14px;
+      }
+
+      h1 {
+        font-size: 1.35rem;
+      }
+
+      h2 {
+        font-size: 1.08rem;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <header>
+      <h1>Тренажёр «Против экстремизма и терроризма»</h1>
+    </header>
+    <section id="app" class="card" aria-live="polite"></section>
+  </main>
+
+  <script>
+    const questions = [
+      {
+        q: "Ты переписываешься с новым знакомым из игры. Он часто тебя поддерживает, а теперь зовёт в закрытый чат и просит никому не говорить. Как поступишь?",
+        a: [
+          "Откажусь, сохраню переписку и расскажу родителям или другому взрослому",
+          "Зайду в чат просто посмотреть и выйду, если там будет странно",
+          "Сначала расспрошу его, зачем этот чат нужен",
+          "Удалю переписку, заблокирую его и никому не скажу"
+        ],
+        r: 0,
+        e: "Когда просят держать общение в секрете от близких — это тревожный знак. Сохрани переписку и обязательно расскажи взрослым."
+      },
+      {
+        q: "В соцсетях ты увидел пост с призывами к насилию, и под ним много лайков. Что сделаешь?",
+        a: [
+          "Напишу в комментариях, что автор не прав, и начну спорить",
+          "Сделаю репост к себе и напишу, что это плохо",
+          "Не буду делиться постом, отправлю жалобу и покажу запись взрослому",
+          "Просто пролистаю дальше — меня это не касается"
+        ],
+        r: 2,
+        e: "Любой репост, даже с осуждением, помогает распространять опасный контент. Лучше пожаловаться на пост и рассказать взрослому."
+      },
+      {
+        q: "В школе объявили эвакуацию из-за угрозы, но ты вспомнил, что оставил в классе телефон. Как правильно поступить?",
+        a: [
+          "Быстро сбегаю в класс, пока в коридоре спокойно и нет дыма",
+          "Выйду из здания вместе со всеми, а телефон оставлю",
+          "Попрошу друга прикрыть меня и быстро заберу телефон",
+          "Отпрошусь у учителя на минутку"
+        ],
+        r: 1,
+        e: "При эвакуации нельзя возвращаться за вещами. Сначала нужно выйти в безопасное место вместе с классом и учителем."
+      },
+      {
+        q: "Тебе позвонили с незнакомого номера, сказали про угрозу в школе и велели никому не рассказывать. Что будешь делать?",
+        a: [
+          "Решу, что это шутка, и просто сброшу звонок",
+          "Напишу в общий чат класса, чтобы все знали",
+          "Запомню детали разговора, сразу скажу взрослому и позвоню по номеру 112",
+          "Перезвоню на этот номер, чтобы проверить, правда ли это"
+        ],
+        r: 2,
+        e: "Любую угрозу должны проверять экстренные службы. Не пиши в общие чаты, чтобы не поднимать панику."
+      },
+      {
+        q: "Ты заметил, что одноклассник стал замкнутым и выложил пост о том, что «скоро всем отомстит». Как поступишь?",
+        a: [
+          "Расскажу школьному психологу, классному руководителю или родителям",
+          "Поговорю с ним наедине и пообещаю никому не говорить",
+          "Обсужу это с другими ребятами из класса",
+          "Не обращу внимания — мало ли, какое настроение"
+        ],
+        r: 0,
+        e: "Такие слова нельзя оставлять без внимания. Рассказать взрослому — это не ябедничество, а способ вовремя помочь и предотвратить беду."
+      },
+      {
+        q: "В мессенджере предлагают лёгкие деньги: расклеить по району листовки группы, которая называет некоторых людей «врагами». Что выберешь?",
+        a: [
+          "Соглашусь, если в тексте нет прямых призывов к дракам",
+          "Возьму деньги и листовки, но выброшу их по дороге",
+          "Сам откажусь, но скину контакт знакомым — вдруг им надо",
+          "Откажусь и расскажу об этом родителям или в полицию"
+        ],
+        r: 3,
+        e: "Так часто вовлекают в опасную и незаконную деятельность. Не берись за такие задания и обязательно сообщи взрослым."
+      }
+    ];
+
+    const app = document.getElementById("app");
+    let currentIdx = 0;
+    let score = 0;
+
+    function createEl(tag, options = {}) {
+      const el = document.createElement(tag);
+      if (options.className) el.className = options.className;
+      if (options.text) el.textContent = options.text;
+      return el;
+    }
+
+    function renderQuestion() {
+      app.innerHTML = "";
+      const item = questions[currentIdx];
+
+      app.append(
+        createEl("p", {
+          className: "progress",
+          text: `Вопрос ${currentIdx + 1} из ${questions.length}`
+        }),
+        createEl("h2", { text: item.q })
+      );
+
+      const optionsList = createEl("div", { className: "options" });
+
+      const buttons = item.a.map((answerText, index) => {
+        const btn = createEl("button", {
+          className: "option-btn",
+          text: answerText
+        });
+
+        btn.addEventListener("click", () => handleAnswer(index, buttons, item));
+        optionsList.appendChild(btn);
+        return btn;
+      });
+
+      app.appendChild(optionsList);
+    }
+
+    function handleAnswer(selectedIdx, buttons, item) {
+      buttons.forEach(btn => (btn.disabled = true));
+
+      const isCorrect = selectedIdx === item.r;
+      buttons[item.r].classList.add("ok");
+      buttons[item.r].textContent += " ✓";
+
+      if (isCorrect) {
+        score++;
+      } else {
+        buttons[selectedIdx].classList.add("bad");
+        buttons[selectedIdx].textContent += " ✗";
+      }
+
+      const feedback = createEl("div", {
+        className: "feedback",
+        text: `${isCorrect ? "Верно! " : "Неверно. "}${item.e}`
+      });
+
+      const nextBtn = createEl("button", {
+        className: "action-btn",
+        text: currentIdx + 1 < questions.length ? "Следующий вопрос" : "Показать результат"
+      });
+
+      nextBtn.addEventListener("click", () => {
+        currentIdx++;
+        currentIdx < questions.length ? renderQuestion() : renderResult();
+      });
+
+      app.append(feedback, nextBtn);
+    }
+
+    function renderResult() {
+      app.innerHTML = "";
+
+      const isPerfect = score === questions.length;
+      const summary = isPerfect
+        ? "Супер! Ты отлично знаешь, как вести себя в сложных ситуациях."
+        : "Неплохо! Посмотри пояснения к вопросам и попробуй пройти ещё раз.";
+
+      const restartBtn = createEl("button", {
+        className: "action-btn",
+        text: "Пройти заново"
+      });
+
+      restartBtn.addEventListener("click", () => {
+        currentIdx = 0;
+        score = 0;
+        renderQuestion();
+      });
+
+      app.append(
+        createEl("h2", { text: `Результат: ${score} из ${questions.length}` }),
+        createEl("p", { className: "result-text", text: summary }),
+        restartBtn
+      );
+    }
+
+    renderQuestion();
+  </script>
+</body>
+</html>
